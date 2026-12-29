@@ -289,3 +289,7 @@ sides of every gate without Play) and a row that shows onboarding again. `-Pdemo
 store-screenshot app with Pro on.
 
 `./gradlew :starter:testDebugUnitTest` runs `UsageLogTest` and `ProGateTest`.
+
+## License
+
+MIT. See [LICENSE](LICENSE). The ad, analytics and billing SDKs the app links to keep their own terms.
