@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Android starter: a boilerplate app that is ready for Google Play</title>
+<meta name="description" content="An open-source Android boilerplate in Kotlin: onboarding, first-run tour, dashboard, settings, paywall with Play Billing, ads with consent, analytics, a landing site and a Play checklist.">
+<link rel="canonical" href="https://fighttechvn.github.io/boilerplate-android-starter/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Android starter: a boilerplate app that is ready for Google Play">
+<meta property="og:description" content="Onboarding, tour, dashboard, settings, paywall, ads, analytics, a landing site and a Play checklist, in plain Kotlin.">
+<meta property="og:url" content="https://fighttechvn.github.io/boilerplate-android-starter/">
+<meta property="og:image" content="https://fighttechvn.github.io/boilerplate-android-starter/img/home.webp">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#212121" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+/* The Simple look of the app itself (starter/…/ui/Skin.kt): flat, black on white, grey cards, pill buttons. */
+:root {
+  color-scheme: light dark;
+  --bg: #FFFFFF; --card: #F4F4F4; --text: #0D0D0D; --muted: #6E6E6E;
+  --accent: #0D0D0D; --on-accent: #FFFFFF; --line: #E6E6E6; --radius: 20px;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #212121; --card: #2F2F2F; --text: #ECECEC; --muted: #B4B4B4; --accent: #FFFFFF; --on-accent: #0D0D0D; --line: #3A3A3A; }
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-inline: 24px; }
+.narrow { max-width: 760px; }
+
+.top { display: flex; align-items: center; justify-content: space-between; padding-block: 20px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; text-decoration: none; }
+.brand img { width: 32px; height: 32px; border-radius: 9px; }
+.nav { display: flex; align-items: center; gap: 22px; font-size: 15px; }
+.nav a { text-decoration: none; color: var(--muted); }
+.nav a:hover { color: var(--text); }
+@media (max-width: 700px) { .nav a.hide-s { display: none; } }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 16px; text-decoration: none; }
+.btn.ghost { background: var(--card); color: var(--text); }
+.btn.small { min-height: 40px; padding: 0 18px; font-size: 15px; }
+.nav a.btn { color: var(--on-accent); }
+a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
+.hero { padding-block: 48px 40px; }
+.hero h1 { font-size: clamp(36px, 6vw, 62px); line-height: 1.06; letter-spacing: -0.025em; font-weight: 600; margin: 0 0 20px; max-width: 15em; text-wrap: balance; }
+.hero p { font-size: 19px; color: var(--muted); margin: 0 0 28px; max-width: 34em; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 28px 0 0; padding: 0; list-style: none; font-size: 14.5px; color: var(--muted); }
+.facts li { background: var(--card); border-radius: 999px; padding: 5px 14px; }
+
+/* Screens: a row that scrolls sideways on small screens. */
+.screens { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(150px, 1fr); gap: 16px; overflow-x: auto; padding: 8px 24px 20px; margin-inline: -24px; scroll-snap-type: x proximity; }
+@media (max-width: 900px) { .screens { grid-auto-columns: minmax(210px, 1fr); } }
+.screens figure { margin: 0; scroll-snap-align: center; }
+.screens img { border-radius: 26px; border: 1px solid var(--line); width: 100%; }
+.screens figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; text-align: center; }
+
+section { padding-block: 64px; border-top: 1px solid var(--line); }
+h2 { font-size: clamp(26px, 3.6vw, 38px); line-height: 1.15; letter-spacing: -0.015em; font-weight: 600; margin: 0 0 10px; text-wrap: balance; }
+.lead { color: var(--muted); margin: 0 0 34px; max-width: 38em; }
+.eyebrow { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 0 0 10px; }
+
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+.card { background: var(--card); border-radius: var(--radius); padding: 24px; }
+.card h3 { font-size: 18px; font-weight: 600; margin: 0 0 6px; }
+.card p { margin: 0; color: var(--muted); font-size: 16px; }
+.card svg { width: 26px; height: 26px; margin-bottom: 16px; display: block; fill: none; stroke: var(--text); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* A feature told with its screen beside it. */
+.split { display: grid; grid-template-columns: 1fr 300px; gap: 56px; align-items: center; }
+.split.flip { grid-template-columns: 300px 1fr; }
+.split.flip .shot { order: -1; }
+.split .shot img { border-radius: 30px; border: 1px solid var(--line); }
+.split ul { padding-left: 20px; margin: 18px 0 0; }
+.split li { margin: 8px 0; }
+.split li b { font-weight: 600; }
+@media (max-width: 820px) { .split, .split.flip { grid-template-columns: 1fr; gap: 32px; } .split .shot { order: 0 !important; max-width: 300px; margin-inline: auto; } }
+
+pre { background: var(--card); border-radius: var(--radius); padding: 20px 22px; overflow-x: auto; font: 14.5px/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin: 0 0 16px; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }
+p code, li code, td code { background: var(--card); padding: 2px 7px; border-radius: 7px; }
+.c { color: var(--muted); }
+
+table { width: 100%; border-collapse: collapse; font-size: 16px; }
+th, td { text-align: left; vertical-align: top; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); }
+th { font-weight: 600; font-size: 14px; color: var(--muted); }
+td:first-child { white-space: nowrap; font-weight: 600; }
+@media (max-width: 600px) { td:first-child { white-space: normal; } }
+
+.steps { counter-reset: s; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 0; margin: 0; list-style: none; }
+@media (max-width: 900px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
+.steps li { counter-increment: s; background: var(--card); border-radius: var(--radius); padding: 22px; }
+.steps li::before { content: counter(s); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 15px; margin-bottom: 14px; }
+.steps b { display: block; font-weight: 600; margin-bottom: 4px; }
+.steps span { color: var(--muted); font-size: 15.5px; }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 700px) { .two { grid-template-columns: 1fr; } }
+.two ul { margin: 12px 0 0; padding-left: 20px; color: var(--muted); }
+.two li { margin: 6px 0; }
+
+.final { text-align: center; }
+.final .lead { margin-inline: auto; }
+.final .cta { justify-content: center; }
+
+.foot { border-top: 1px solid var(--line); padding: 28px 0 44px; font-size: 14.5px; color: var(--muted); }
+.foot .wrap { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.foot a { text-decoration: none; }
+.foot a:hover { color: var(--text); }
+.foot .grow { flex: 1; min-width: 200px; }
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+<a class="brand" href="#top"><img src="favicon.svg" alt="" width="32" height="32">Android starter</a>
+<nav class="nav" aria-label="Main">
+<a class="hide-s" href="#features">Features</a>
+<a class="hide-s" href="#start">Quick start</a>
+<a class="hide-s" href="#checklist">Checklist</a>
+<a class="btn small" href="https://github.com/fighttechvn/boilerplate-android-starter">GitHub</a>
+</nav>
+</header>
+
+<main id="top">
+
+<div class="wrap hero">
+<h1>The parts every Android app needs, already working</h1>
+<p>An open-source boilerplate in plain Kotlin. Onboarding, a first-run tour, a dashboard, settings, a paywall, ads and analytics are wired together, so your first day goes into the feature that makes your app yours.</p>
+<div class="cta">
+<a class="btn" href="https://github.com/fighttechvn/boilerplate-android-starter">Get the code</a>
+<a class="btn ghost" href="#start">Quick start</a>
+</div>
+<ul class="facts">
+<li>Kotlin, Views built in code</li>
+<li>No Compose, no XML layouts</li>
+<li>Android 8.0 and up</li>
+<li>Targets Android 16</li>
+<li>MIT license</li>
+</ul>
+</div>
+
+<div class="wrap">
+<div class="screens" tabindex="0" role="group" aria-label="Screens of the starter app">
+<figure><img src="img/onboarding.webp" width="600" height="1219" alt="Onboarding page with a title, one sentence and a Next button"><figcaption>Onboarding</figcaption></figure>
+<figure><img src="img/tour.webp" width="600" height="1219" alt="The tour: the screen is dimmed, the main button is lit and a bubble explains it"><figcaption>First-run tour</figcaption></figure>
+<figure><img src="img/home.webp" width="600" height="1219" alt="Home with a main action and a grid of six items, three of them locked"><figcaption>Home</figcaption></figure>
+<figure><img src="img/dashboard.webp" width="600" height="1219" alt="Dashboard with three numbers and a bar chart of the last seven days"><figcaption>Dashboard</figcaption></figure>
+<figure><img src="img/paywall.webp" width="600" height="1219" alt="Paywall with three benefits and yearly, monthly and lifetime plans"><figcaption>Paywall</figcaption></figure>
+<figure><img src="img/settings.webp" width="600" height="1219" alt="Settings with Pro, theme picker, language, tour and about rows"><figcaption>Settings</figcaption></figure>
+</div>
+</div>
+
+<section id="features"><div class="wrap">
+<p class="eyebrow">What is in the app</p>
+<h2>Nine things you would otherwise build first</h2>
+<p class="lead">Each one runs in the demo app today. Replace the demo content and keep the rest.</p>
+<div class="grid">
+<div class="card"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><h3>Onboarding</h3><p>Three pages kept as a list, with Skip and Back. It asks for nothing and can hand over to the paywall when it ends.</p></div>
+<div class="card"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg><h3>First-run tour</h3><p>The screen dims, one control stays lit and a bubble explains it. A step is one line of code and a view tag.</p></div>
+<div class="card"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg><h3>Home with a Pro gate</h3><p>A main action and a grid of items. Locked items offer Pro or one rewarded ad; the rule sits in one tested class.</p></div>
+<div class="card"><svg viewBox="0 0 24 24"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg><h3>Dashboard</h3><p>Today, the last 7 days and the day streak, with a bar chart. Free users see a week of history, Pro a month.</p></div>
+<div class="card"><svg viewBox="0 0 24 24"><path d="M4 9l4 9h8l4-9-5 4-3-7-3 7z"/></svg><h3>Paywall and billing</h3><p>Monthly, yearly and lifetime plans on Play Billing 9. Prices and trials come from Play; purchases are verified with your license key.</p></div>
+<div class="card"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 15l2.2-6 2.2 6M8 13h2.4M14 9v6h1.2a3 3 0 0 0 0-6z"/></svg><h3>Ads with consent</h3><p>AdMob with Unity as the fallback: banner, interstitial and rewarded. Google's consent form shows where the law asks for it.</p></div>
+<div class="card"><svg viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 7-9"/><path d="M15 6h5v5"/></svg><h3>Analytics and crashes</h3><p>Firebase Analytics, Crashlytics and Play's in-app review behind one small API. Without a Firebase file the calls do nothing.</p></div>
+<div class="card"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.500 8.500 0 0 0 0 17z" fill="currentColor" stroke="none"/></svg><h3>Themes</h3><p>Screens hold no colours. One file defines each look, light and dark follow the phone, and Settings lists whatever you add.</p></div>
+<div class="card"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.500 12h17M12 3.500c3 3 3 14 0 17M12 3.500c-3 3-3 14 0 17"/></svg><h3>Settings and languages</h3><p>Restore purchases, theme, language, feedback, rate, share, privacy and terms. English and Vietnamese ship as the two examples.</p></div>
+</div>
+</div></section>
+
+<section><div class="wrap split">
+<div>
+<p class="eyebrow">Monetisation</p>
+<h2>A paywall that follows Play's rules</h2>
+<p class="lead" style="margin-bottom:0">The products are a subscription named <code>premium</code> with monthly and yearly base plans, and a one-time <code>premium_lifetime</code>. Create them in Play Console and the screen fills itself in.</p>
+<ul>
+<li><b>Nothing typed in.</b> Prices, currency and the trial length are read from Play.</li>
+<li><b>Verified.</b> A purchase unlocks Pro only when its signature matches your license key.</li>
+<li><b>It survives.</b> Restore on a new phone, a cached status offline, a fresh check on every resume.</li>
+<li><b>It ends cleanly.</b> When a subscription lapses, a paid selection falls back to a free item.</li>
+</ul>
+</div>
+<div class="shot"><img src="img/paywall.webp" width="600" height="1219" loading="lazy" alt="The paywall in a debug build, where Play has no products yet so the prices show as dashes"></div>
+</div></section>
+
+<section><div class="wrap">
+<p class="eyebrow">Ads</p>
+<h2>Ad rules that are already decided</h2>
+<p class="lead">The annoying cases are handled in one file, so a new screen cannot show an ad at the wrong moment by accident.</p>
+<div class="two">
+<div class="card"><h3>An ad may show</h3><ul><li>As a banner, after the first real use of the app</li><li>As an interstitial, only when the user has just finished an action</li><li>As a rewarded ad, only when the user asks to unlock one item</li></ul></div>
+<div class="card"><h3>An ad never shows</h3><ul><li>Before the main action has run once</li><li>On onboarding or on the paywall</li><li>Within 2 minutes of the last interstitial, or in the first minute after launch</li><li>To a Pro user: the ad SDKs are not started at all</li></ul></div>
+</div>
+<p class="lead" style="margin:28px 0 0">Debug builds always use Google's sample ad units, and a release build refuses to compile with them.</p>
+</div></section>
+
+<section><div class="wrap split flip">
+<div>
+<p class="eyebrow">Design</p>
+<h2>Restyle the whole app from one file</h2>
+<p class="lead" style="margin-bottom:0">A screen never names a colour. It asks a small set of builders for a title, a card or a button, and they draw in the current skin.</p>
+<ul>
+<li><b>Four looks included:</b> Simple, Simple dark, Night glass and Candy.</li>
+<li><b>One definition each:</b> background, card, radius, text, accent and type weight.</li>
+<li><b>Dark mode</b> follows the phone until the user picks a look.</li>
+<li><b>The landing site</b> uses the same eight colours as variables.</li>
+</ul>
+</div>
+<div class="shot"><img src="img/settings.webp" width="600" height="1219" loading="lazy" alt="Settings showing the theme picker with four looks"></div>
+</div></section>
+
+<section><div class="wrap">
+<p class="eyebrow">Around the app</p>
+<h2>What else is in the repository</h2>
+<p class="lead">Shipping an app takes more than the app. These come with it.</p>
+<table>
+<tr><th>Folder</th><th>What it gives you</th></tr>
+<tr><td><code>starter/</code></td><td>The app module. Copy it with the script, or edit it in place.</td></tr>
+<tr><td><code>starter/landing/</code></td><td>A website in the app's look: home, privacy policy, terms, delete-your-data, 404, <code>app-ads.txt</code>, and a Firebase Hosting config. The text is marked as a template to replace.</td></tr>
+<tr><td><code>kit/ads/</code></td><td>AdMob, Unity Ads and consent behind one controller, with optional remote switches from your own server.</td></tr>
+<tr><td><code>kit/analytics/</code></td><td>Firebase Analytics, Crashlytics and the rules for when to ask for a Play review.</td></tr>
+<tr><td><code>tools/new_app.py</code></td><td>Makes a new app module: new package, name, settings file, landing site and Gradle registration.</td></tr>
+<tr><td><code>README.md</code></td><td>The checklists from an empty Play Console to a published app.</td></tr>
+</table>
+</div></section>
+
+<section id="start"><div class="wrap narrow">
+<p class="eyebrow">Quick start</p>
+<h2>A new app in two commands</h2>
+<p class="lead">You need JDK 17 and the Android SDK. No accounts or keys are needed for a debug build.</p>
+<pre><code><span class="c"># get the code</span>
+git clone https://github.com/fighttechvn/boilerplate-android-starter.git
+cd boilerplate-android-starter
+
+<span class="c"># make your app from the starter</span>
+python3 tools/new_app.py --brand glowtimer --package glow.timer.app --name "Glow Timer"
+
+<span class="c"># test it and put it on a phone</span>
+./gradlew :glowtimer:testDebugUnitTest :glowtimer:installDebug</code></pre>
+<p class="lead" style="margin:0">Then open <code>core/Demo.kt</code> and <code>ui/HomeScreen.kt</code> and put your own feature where the demo is.</p>
+</div></section>
+
+<section id="checklist"><div class="wrap">
+<p class="eyebrow">From code to store</p>
+<h2>A checklist to Google Play</h2>
+<p class="lead">The README lists every step, with the ones the starter has already done ticked off.</p>
+<ol class="steps">
+<li><b>Features</b><span>What an app needs before review, and what to add only when your app calls for it.</span></li>
+<li><b>Tasks, in order</b><span>Keystore, Firebase, ad units, Play products, landing site, store listing, declarations, build, release.</span></li>
+<li><b>Phone test</b><span>Fourteen checks on a release-like build before every version goes out.</span></li>
+<li><b>After release</b><span>Crashes, ad fill, the first purchase and reviews, the day after and a week later.</span></li>
+</ol>
+</div></section>
+
+<section><div class="wrap narrow">
+<p class="eyebrow">Plainly</p>
+<h2>What it does not do</h2>
+<p class="lead" style="margin-bottom:18px">Better to know now than after cloning.</p>
+<ul>
+<li>No accounts, sign-in, backend or cloud sync. Everything the app stores stays on the phone.</li>
+<li>No Jetpack Compose and no dependency injection framework. The UI is Views written in Kotlin.</li>
+<li>No real ad units, Firebase project or Play products: you bring your own, and the checklist says where each goes.</li>
+<li>The privacy policy and terms on the landing site are templates, not legal advice.</li>
+<li>Android only.</li>
+</ul>
+</div></section>
+
+<section class="final"><div class="wrap narrow">
+<h2>Start from something that already runs</h2>
+<p class="lead">Free to use in your own apps, including commercial ones, under the MIT license.</p>
+<div class="cta">
+<a class="btn" href="https://github.com/fighttechvn/boilerplate-android-starter">Get the code on GitHub</a>
+<a class="btn ghost" href="https://github.com/fighttechvn/boilerplate-android-starter#readme">Read the checklist</a>
+</div>
+</div></section>
+
+</main>
+
+<footer class="foot"><div class="wrap">
+<span class="grow">© 2026 FightTech · MIT license</span>
+<a href="https://github.com/fighttechvn/boilerplate-android-starter">GitHub</a>
+<a href="https://github.com/fighttechvn/boilerplate-android-starter/issues">Issues</a>
+<a href="https://github.com/fighttechvn/boilerplate-android-starter/blob/main/LICENSE">License</a>
+</div></footer>
+
+</body>
+</html>

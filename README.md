@@ -1,5 +1,7 @@
 # Android starter: the boilerplate for a new app
 
+**[See the features with screenshots →](https://fighttechvn.github.io/boilerplate-android-starter/)**
+
 A small working Android app with the parts every app needs (onboarding, a first-run tour, a home, a dashboard,
 settings, a paywall with Play Billing, ads with consent, analytics), a landing site to go with it, and the
 checklist that takes it from this folder to Google Play.
