@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://starter.web.app/sitemap.xml

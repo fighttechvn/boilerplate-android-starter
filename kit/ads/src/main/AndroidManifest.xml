@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- Mediation adapters (Meta/AppLovin/Pangle/Mintegral) ask for these; the apps do not need them. -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" tools:node="remove" />
+    <uses-permission android:name="com.applovin.array.apphub.permission.BIND_APPHUB_SERVICE" tools:node="remove" />
+    <queries>
+        <package android:name="com.facebook.katana" tools:node="remove" />
+    </queries>
+    <application>
+        <!-- Mandatory with play-services-ads: without it the app crashes at launch. The value is
+             ${admobAppId}, set per app module in the root build.gradle.kts (Google's sample ID by default). -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="${admobAppId}" />
+        <!-- AppLovin and Meta start themselves from a ContentProvider at process start; the AdMob adapter
+             initialises them instead, after consent. -->
+        <provider android:name="com.applovin.sdk.AppLovinInitProvider" android:authorities="${applicationId}.applovininitprovider" tools:node="remove" />
+        <provider android:name="com.facebook.ads.AudienceNetworkContentProvider" android:authorities="${applicationId}.AudienceNetworkContentProvider" tools:node="remove" />
+        <!-- Play's pre-launch robot starts AppLovin's debugger / hybrid-ad activities directly (no SDK
+             state) and they crash in onCreate. AppLovin is only an AdMob mediation adapter here: never the
+             MAX debugger or hybrid ads. AppLovinFullscreen* / AppLovinWebViewActivity stay (they show ads). -->
+        <activity android:name="com.applovin.mediation.MaxDebuggerActivity" tools:node="remove" />
+        <activity android:name="com.applovin.mediation.MaxDebuggerAdUnitDetailActivity" tools:node="remove" />
+        <activity android:name="com.applovin.mediation.MaxDebuggerAdUnitWaterfallsListActivity" tools:node="remove" />
+        <activity android:name="com.applovin.mediation.MaxDebuggerAdUnitsListActivity" tools:node="remove" />
+        <activity android:name="com.applovin.mediation.MaxDebuggerAxonEventsListActivity" tools:node="remove" />
+        <activity android:name="com.applovin.mediation.MaxDebuggerCmpNetworksListActivity" tools:node="remove" />
+        <activity android:name="com.applovin.mediation.MaxDebuggerDetailActivity" tools:node="remove" />
+        <activity android:name="com.applovin.mediation.MaxDebuggerMultiAdActivity" tools:node="remove" />
+        <activity android:name="com.applovin.mediation.MaxDebuggerTcfConsentStatusesListActivity" tools:node="remove" />
+        <activity android:name="com.applovin.mediation.MaxDebuggerTcfInfoListActivity" tools:node="remove" />
+        <activity android:name="com.applovin.mediation.MaxDebuggerTcfStringActivity" tools:node="remove" />
+        <activity android:name="com.applovin.mediation.MaxDebuggerTestLiveNetworkActivity" tools:node="remove" />
+        <activity android:name="com.applovin.mediation.MaxDebuggerTestModeNetworkActivity" tools:node="remove" />
+        <activity android:name="com.applovin.mediation.MaxDebuggerUnifiedFlowActivity" tools:node="remove" />
+        <activity android:name="com.applovin.mediation.MaxDebuggerWaterfallSegmentsActivity" tools:node="remove" />
+        <activity android:name="com.applovin.creative.MaxCreativeDebuggerActivity" tools:node="remove" />
+        <activity android:name="com.applovin.creative.MaxCreativeDebuggerDisplayedAdActivity" tools:node="remove" />
+        <activity android:name="com.applovin.mediation.hybridAds.MaxHybridMRecAdActivity" tools:node="remove" />
+        <activity android:name="com.applovin.mediation.hybridAds.MaxHybridNativeAdActivity" tools:node="remove" />
+    </application>
+</manifest>

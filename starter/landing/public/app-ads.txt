@@ -1,0 +1,8 @@
+# app-ads.txt: the sellers allowed to sell this app's ad space. Served at <developer website>/app-ads.txt,
+# where "developer website" is the one on the app's Play listing.
+#
+# Replace the example lines with your own:
+#   AdMob: Apps > App settings > app-ads.txt > "How to set up app-ads.txt" gives your line.
+#   Unity: Monetization > Ads Data Export / app-ads.txt gives your line and Unity's resellers.
+#   Every other mediation network publishes its own lines to add.
+google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

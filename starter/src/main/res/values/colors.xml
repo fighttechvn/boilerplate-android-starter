@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What the window shows for the instant before the first screen draws: the default skin's background. -->
+    <color name="window">#FFFFFF</color>
+    <color name="accent">#0D0D0D</color>
+    <color name="icon_bg">#0D0D0D</color>
+</resources>

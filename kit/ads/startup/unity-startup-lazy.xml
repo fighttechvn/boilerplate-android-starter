@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  J-K8: quảng cáo BẬT nhưng -PunityLazyStartup=true — Unity Ads không tự khởi động qua App Startup
+  (AdsSdkInitializer); giữ AD_ID. Bản tắt quảng cáo dùng unity-startup-off.xml (gỡ cả AD_ID). Bật quảng cáo bằng cờ debug thì UnityStartup.ensure chạy initializer này
+  ngay trước UnityAds.initialize. KHÔNG gỡ WorkManagerInitializer (play-services-ads cần).
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <application>
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            tools:node="merge">
+            <meta-data
+                android:name="com.unity3d.services.core.configuration.AdsSdkInitializer"
+                tools:node="remove" />
+        </provider>
+    </application>
+</manifest>

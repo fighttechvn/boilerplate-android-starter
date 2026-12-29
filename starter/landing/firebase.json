@@ -1,0 +1,14 @@
+{
+  "hosting": [
+    {
+      "target": "starter",
+      "public": "public",
+      "cleanUrls": true,
+      "ignore": ["firebase.json", "**/.DS_Store", "**/.git*"],
+      "headers": [
+        {"source": "**/*.@(css|js|svg|png|jpg|webp|ico|json)", "headers": [{"key": "Cache-Control", "value": "public, max-age=86400"}]},
+        {"source": "**/*.html", "headers": [{"key": "Cache-Control", "value": "public, max-age=300"}]}
+      ]
+    }
+  ]
+}

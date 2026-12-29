@@ -1,0 +1,21 @@
+# Secrets and per-developer files: never commit
+.app_dist/
+**/google-services.json
+*.jks
+*.keystore
+**/keystore.properties
+**/*-keystore.properties
+*service-account*.json
+ads-ids.properties
+local.properties
+
+# Build and caches
+.gradle/
+.kotlin/
+build/
+**/build/
+.idea/
+*.iml
+.DS_Store
+**/.firebase/
+__pycache__/

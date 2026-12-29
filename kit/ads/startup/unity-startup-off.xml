@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  J-K8: build tắt quảng cáo — Unity Ads không tự khởi động qua App Startup (AdsSdkInitializer).
+  Nối vào source set debug/release của app ở build.gradle.kts gốc khi cờ quảng cáo = false (hoặc
+  -PunityLazyStartup=true). Bật quảng cáo bằng cờ debug thì UnityStartup.ensure chạy initializer này
+  ngay trước UnityAds.initialize. KHÔNG gỡ WorkManagerInitializer (play-services-ads cần).
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <application>
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            tools:node="merge">
+            <meta-data
+                android:name="com.unity3d.services.core.configuration.AdsSdkInitializer"
+                tools:node="remove" />
+        </provider>
+    </application>
+    <!-- Build tắt quảng cáo: không đụng Advertising ID. Build bật quảng cáo (cờ adsEnabled của deploy) không nối file
+         này nên giữ AD_ID từ play-services-ads — AdMob cần nó cho quảng cáo cá nhân hoá (khai trong Play
+         Console › Advertising ID + Data safety). -->
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove" />
+</manifest>

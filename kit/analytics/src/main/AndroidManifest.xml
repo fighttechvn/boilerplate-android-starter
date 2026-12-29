@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Firebase Analytics/Crashlytics use these from every consuming app. Declaring
+         them in the shared library keeps standalone lint and merged manifests honest. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <application>
+        <!-- initOrder 99: right after FirebaseInitProvider (100). Turns Crashlytics off on
+             Test Lab / pre-launch robots only, see RobotCrashGuard. -->
+        <provider
+            android:name="vn.fighttech.kit.analytics.RobotCrashGuard"
+            android:authorities="${applicationId}.robotcrashguard"
+            android:exported="false"
+            android:initOrder="99" />
+    </application>
+</manifest>
